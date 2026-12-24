@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-24
+
+### Changed
+
+- Built on crush-ast **0.15.0** (crates.io), up from 0.9.0. No kernel source changes
+  were needed. Cells get the language as of 0.15.0; differences a notebook can hit:
+  - A capability that fails, such as `caison.parse` on malformed text, now ends the
+    cell. `try`/`catch` no longer catches it.
+  - `arr_get(a, i)` counts a negative index from the end, and an out-of-range index is
+    an error instead of `null`.
+  - `Array`, `List`, `Set` and `Map` can be written as type annotations.
+  - See the [crush-ast changelog](https://github.com/nixpt/crush-ast/blob/main/CHANGELOG.md)
+    for the rest.
+
 ## [0.3.0] - 2026-10-31
 
 ### Changed
