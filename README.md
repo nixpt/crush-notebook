@@ -108,8 +108,9 @@ it. See [docs/AGENT-NATIVE.md](docs/AGENT-NATIVE.md) for the agent workflow.
 
 A cell runs with the capabilities `crush run FILE` grants when given no flags:
 
-- `print` (do not call `io.read` in a cell: it currently reads the kernel's own
-  stdin, which is the MCP request stream),
+- `print`, and `io.read` / `io.read_line`, which are at end of input: a cell has
+  no stdin, so they return `""` and `null` (on non-Unix hosts they still read the
+  MCP request stream, so don't call them there),
 - the standard library: `str.*`, `math.*`, `conv.*`, `json.*` and the rest of
   what crush-ast registers by default,
 - `caison.parse`.

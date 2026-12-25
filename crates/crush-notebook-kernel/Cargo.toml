@@ -19,6 +19,9 @@ path = "src/main.rs"
 default = []
 jit = ["dep:crush-jit"]
 
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
 [dependencies]
 crush-notebook-core = { workspace = true }
 crush-frontend = { workspace = true }
