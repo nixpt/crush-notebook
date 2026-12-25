@@ -516,7 +516,7 @@ dependencies = [
 
 [[package]]
 name = "crush-notebook-core"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -526,7 +526,7 @@ dependencies = [
 
 [[package]]
 name = "crush-notebook-kernel"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "anyhow",
  "casm",
@@ -537,6 +537,7 @@ dependencies = [
  "crush-lang-sdk",
  "crush-notebook-core",
  "crush-vm",
+ "libc",
  "serde",
  "serde_json",
  "tokio",
@@ -547,7 +548,7 @@ dependencies = [
 
 [[package]]
 name = "crush-notebook-render"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "anyhow",
  "clap",

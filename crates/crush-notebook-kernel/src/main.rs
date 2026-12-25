@@ -1810,9 +1810,35 @@ async fn main() -> Result<()> {
     run().await
 }
 
+/// The MCP request stream, taken off fd 0, which is left on `/dev/null`.
+///
+/// A cell's `io.read` / `io.read_line` reads the process stdin (also from
+/// `parallel_map` items, which take no input source from the host), and a
+/// delegation command inherits it. Both must see EOF, not the next request.
+#[cfg(unix)]
+fn take_request_stream() -> std::io::Result<tokio::fs::File> {
+    use std::os::fd::{AsFd, AsRawFd};
+
+    // A close-on-exec duplicate, so child processes don't get it either.
+    let requests = std::io::stdin().as_fd().try_clone_to_owned()?;
+    let null = std::fs::File::open("/dev/null")?;
+    // SAFETY: both descriptors are open; dup2 only repoints fd 0.
+    if unsafe { libc::dup2(null.as_raw_fd(), libc::STDIN_FILENO) } < 0 {
+        return Err(std::io::Error::last_os_error());
+    }
+    Ok(std::fs::File::from(requests).into())
+}
+
+/// Without unix descriptors the requests stay on stdin, where `io.read` can
+/// still reach them.
+#[cfg(not(unix))]
+fn take_request_stream() -> std::io::Result<tokio::io::Stdin> {
+    Ok(tokio::io::stdin())
+}
+
 async fn run() -> Result<()> {
     let kernel = Kernel::new();
-    let stdin = tokio::io::stdin();
+    let stdin = take_request_stream()?;
     let stdout = tokio::io::stdout();
     let mut reader = BufReader::new(stdin);
     let mut writer = stdout;

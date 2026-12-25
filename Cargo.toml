@@ -7,7 +7,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.4.0"
+version = "0.4.1"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/nixpt/crush-notebook"
@@ -16,7 +16,7 @@ readme = "README.md"
 authors = ["The Crush Authors"]
 
 [workspace.dependencies]
-crush-notebook-core = { path = "crates/crush-notebook-core", version = "0.4.0" }
+crush-notebook-core = { path = "crates/crush-notebook-core", version = "0.4.1" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 anyhow = "1"
@@ -24,6 +24,7 @@ thiserror = "1"
 uuid = { version = "1", features = ["v4", "serde"] }
 tokio = { version = "1", features = ["full"] }
 clap = { version = "4", features = ["derive"] }
+libc = "0.2"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
 # crush-ast crates, from crates.io. For local development against a crush-ast
