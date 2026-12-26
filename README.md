@@ -108,7 +108,8 @@ it. See [docs/AGENT-NATIVE.md](docs/AGENT-NATIVE.md) for the agent workflow.
 
 A cell runs with the capabilities `crush run FILE` grants when given no flags:
 
-- `print` (`io.read` sees an empty input),
+- `print` (do not call `io.read` in a cell: it currently reads the kernel's own
+  stdin, which is the MCP request stream),
 - the standard library: `str.*`, `math.*`, `conv.*`, `json.*` and the rest of
   what crush-ast registers by default,
 - `caison.parse`.
@@ -176,10 +177,6 @@ casm = { path = "../crush-ast/crates/casm" }
 crush-cast = { path = "../crush-ast/crates/crush-cast" }
 crush-lang-sdk = { path = "../crush-ast/crates/crush-lang-sdk" }
 ```
-
-The default build enables `crush-vm`'s `native-plugins` feature (the kernel
-uses its FastVM). That pulls in `ort`, which downloads ONNX Runtime binaries at
-build time, so a fully offline build doesn't work yet.
 
 ## License
 
