@@ -10,7 +10,14 @@ All notable changes to this project are documented here. The format follows
 
 - On Unix, a cell's `io.read` / `io.read_line` no longer reads the kernel's MCP
   request stream: they see end of input (`""` and `null`), and a delegation
-  command gets an empty stdin too (#5). Version 0.4.1.
+  command gets an empty stdin too (#5).
+
+## [0.4.1] - 2026-12-26
+
+- feat: crush-notebook 0.4.0 on crush-ast 0.15.0
+- Merge pull request #2 from nixpt/agent/vega/crush-0.9
+- feat: crush-notebook 0.3.0 on crush-ast 0.9.0
+
 
 ### Security
 
