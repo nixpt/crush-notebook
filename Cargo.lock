@@ -537,6 +537,7 @@ dependencies = [
  "crush-lang-sdk",
  "crush-notebook-core",
  "crush-vm",
+ "libc",
  "serde",
  "serde_json",
  "tokio",
