@@ -12,17 +12,17 @@ All notable changes to this project are documented here. The format follows
   request stream: they see end of input (`""` and `null`), and a delegation
   command gets an empty stdin too (#5).
 
+### Security
+
+- `serde_json` 1.0.150 -> 1.0.157 in `Cargo.lock` (fixes RUSTSEC-2026-0649,
+  -0650 and -0659).
+
 ## [0.4.1] - 2026-12-26
 
 - feat: crush-notebook 0.4.0 on crush-ast 0.15.0
 - Merge pull request #2 from nixpt/agent/vega/crush-0.9
 - feat: crush-notebook 0.3.0 on crush-ast 0.9.0
 
-
-### Security
-
-- `serde_json` 1.0.150 -> 1.0.157 in `Cargo.lock` (fixes RUSTSEC-2026-0649,
-  -0650 and -0659). Version 0.4.2.
 
 ## [0.4.0] - 2026-12-24
 
